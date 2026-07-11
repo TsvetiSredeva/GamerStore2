@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Контакти и За нас";
+}
+
+<div class="container mt-5 text-white">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-info">📞 СВЪРЖИ СЕ С НАC</h1>
+        <p class="lead text-muted">Имаш въпроси? Гейминг екипът ни е на линия 24/7!</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-6 bg-dark p-4 rounded shadow-lg border border-secondary">
+            <h3 class="mb-4 text-primary fw-bold">Изпрати ни съобщение</h3>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Твоето Име</label>
+                    <input type="text" class="form-control bg-secondary text-white border-0" placeholder="Въведи име...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Имейл адрес</label>
+                    <input type="email" class="form-control bg-secondary text-white border-0" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Съобщение</label>
+                    <textarea class="form-control bg-secondary text-white border-0" rows="4" placeholder="Напиши нещо тук..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold" onclick="alert('Съобщението е изпратено успешно!'); return false;">🚀 Изпрати</button>
+            </form>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column justify-content-between">
+            <div class="bg-dark p-4 rounded shadow-lg border border-secondary mb-4">
+                <h3 class="mb-4 text-warning fw-bold">🎮 Нашите Социалки</h3>
+                <div class="d-flex flex-column gap-3">
+                    <a href="https://discord.gg" target="_blank" class="btn btn-outline-primary text-start fs-5 p-2">🍇 Напиши ни в **Discord**</a>
+                    <a href="https://twitch.tv" target="_blank" class="btn btn-outline-purple text-start fs-5 p-2" style="border-color: #6441a5; color: #a970ff;">🔮 Гледай ни в **Twitch**</a>
+                    <a href="https://youtube.com" target="_blank" class="btn btn-outline-danger text-start fs-5 p-2">📺 Абонирай се в **YouTube**</a>
+                </div>
+            </div>
+
+            <div class="bg-dark p-4 rounded shadow-lg border border-secondary">
+                <h3 class="mb-3 text-success fw-bold">📍 Къде се намираме</h3>
+                <p class="text-light mb-1 fw-bold">Gamer Store ООД</p>
+                <p class="text-muted">България, град Пловдив<br>Северна промишлена зона</p>
+                <p class="text-info small mb-0">🕒 Работно време: Всеки ден от 10:00 до 22:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+

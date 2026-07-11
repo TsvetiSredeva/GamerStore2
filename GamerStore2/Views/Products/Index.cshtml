@@ -1,0 +1,49 @@
+﻿@model IEnumerable<GamerStore2.Models.Product>
+
+@{
+    ViewData["Title"] = "Геймърски Каталог";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">👾 GAMER STORE 👾</h1>
+        <p class="lead text-muted">Вдигни нивото с най-добрия хардуер на пазара</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            Магазинът в момента е празен!
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-secondary bg-dark text-white">
+                        
+                        <img src="/images/@(item.Id).jpg" class="card-img-top p-3" alt="@item.Name" style="height: 250px; object-fit: contain;">
+
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary align-self-start mb-2">@item.Category</span>
+                            <h5 class="card-title fw-bold">@item.Name</h5>
+                            <p class="card-text text-secondary small">@item.Description</p>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top border-secondary">
+                                
+                                <span class="fs-4 fw-bold text-success">€ @((item.Price / 1.95583m).ToString("0.00"))</span>
+                                <div>
+                                    <a class="btn btn-sm btn-outline-info me-1" href="/Products/Details/@item.Id">Преглед</a>
+                                    <a class="btn btn-sm btn-danger" href="/Products/Delete/@item.Id">🗑️</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+

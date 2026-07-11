@@ -1,0 +1,34 @@
+﻿@model GamerStore2.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name + " - Детайли";
+}
+
+<div class="container mt-5">
+    <div class="row bg-dark text-white rounded p-4 shadow-lg border border-secondary">
+        <!-- Лява част: Снимка на продукта -->
+        <div class="col-md-6 text-center border-end border-secondary pb-3 pb-md-0">
+            <img src="/images/@(Model.Id).jpg" class="img-fluid rounded p-3" alt="@Model.Name" style="max-height: 400px; object-fit: contain;">
+        </div>
+
+        <!-- Дясна част: Информация -->
+        <div class="col-md-6 d-flex flex-column justify-content-center ps-md-5">
+            <span class="badge bg-primary align-self-start mb-3 fs-6">@Model.Category</span>
+            <h1 class="display-5 fw-bold text-info mb-3">@Model.Name</h1>
+
+            <!-- Променяме лв. на € и разделяме цената на 1.95583 -->
+            <h3 class="text-success fw-bold mb-4">Цена: € @((Model.Price / 1.95583m).ToString("0.00"))</h3>
+
+            <h5 class="text-secondary fw-bold">Характеристики:</h5>
+            <p class="lead text-light bg-black p-3 rounded border border-secondary">
+                @(string.IsNullOrEmpty(Model.Description) ? "Няма предоставено описание за този продукт." : Model.Description)
+            </p>
+
+            <!-- Бутони за навигация -->
+            <div class="mt-4 pt-3 border-top border-secondary d-flex gap-2">
+                <a href="/Products" class="btn btn-outline-light">⬅️ Обратно в Магазина</a>
+            </div>
+        </div>
+    </div>
+</div>
+
